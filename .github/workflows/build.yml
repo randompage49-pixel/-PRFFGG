@@ -1,0 +1,27 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Compile Neverlose
+        run: |
+          cl /EHsc /O2 /GS- main.cpp /link /DYNAMICBASE:NO /NXCOMPAT:NO user32.lib gdi32.lib /OUT:Neverlose.exe
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Neverlose_EXE
+          path: Neverlose.exe
